@@ -13,7 +13,7 @@ const allowedOrigins = [
   process.env.FRONTEND_URL,
   "https://ntpc-frontend-kappa.vercel.app",
   "http://localhost:5173",
-].filter(Boolean).map((origin) => origin.replace(/\\/$/, ""));
+].filter(Boolean).map((origin) => origin.replace(/\/$/, ""));
 app.use(
   cors({
     origin: function (origin, callback) {
