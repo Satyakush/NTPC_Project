@@ -4,9 +4,12 @@ import axios from "../../utils/api";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, UserRound, Truck } from "lucide-react";
 
+const EyeIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg>;
+const EyeOffIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a17.8 17.8 0 0 1-3.1 3.7M6.2 6.8C3.8 8.3 2.5 12 2.5 12s3.4 6 9.5 6c1.3 0 2.5-.3 3.5-.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>;
+
 const Register=()=>{
  const [form,setForm]=useState({name:"",email:"",password:"",role:"customer",note:"",organization:"",gstin:"",vendorItems:[{name:"",description:""}]});
- const [loading,setLoading]=useState(false); const [success,setSuccess]=useState(false); const [error,setError]=useState("");
+ const [loading,setLoading]=useState(false); const [success,setSuccess]=useState(false); const [error,setError]=useState(""); const [showPassword,setShowPassword]=useState(false);
  const set=(k,v)=>setForm({...form,[k]:v});
  const handleItem=(i,k,v)=>setForm({...form,vendorItems:form.vendorItems.map((x,n)=>n===i?{...x,[k]:v}:x)});
  const handleSubmit=async(e)=>{e.preventDefault();setLoading(true);setError("");try{const payload={...form};if(form.role!=="vendor"){delete payload.organization;delete payload.gstin;delete payload.vendorItems;}await axios.post("/auth/register",payload);setSuccess(true);}catch(err){setError(err.response?.data?.message||"Registration failed. Please review the form and try again.");}finally{setLoading(false);}};
